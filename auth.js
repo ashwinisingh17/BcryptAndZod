@@ -2,7 +2,7 @@
 const jwt = require("jsonwebtoken");
 
 // Create a JWT_SECRET variable for the secret key
-const JWT_SECRET = "hellobacchomajaloclasska";
+const JWT_SECRET = "";
 
 // Create an auth middleware function to authenticate the user
 function auth(req, res, next) {

@@ -18,7 +18,9 @@ const app = express();
 app.use(express.json());
 
 // Connect to the MongoDB database using the mongoose.connect() method
-mongoose.connect("mongodb+srv://100xdevs:WvaTca0509mb90YX@cluster0.ossjd.mongodb.net/todos-app-week-7-2");
+// remove it for security reasons
+
+mongoose.connect("");
 
 // Create a POST route for the signup endpoint
 app.post("/signup", async function (req, res) {
@@ -27,7 +29,8 @@ app.post("/signup", async function (req, res) {
         email: z.string().min(3).max(100).email(), // email is must be a string, min 3 characters, max 100 characters, and must be a valid email
         password: z.string().min(3).max(100), // password is must be a string, min 3 characters, max 100 characters
         name: z.string().min(3).max(100), // name is must be a string, min 3 characters, max 100 characters
-    });
+    })  
+    .strict(); // ❌ reject any extra fields
 
     // Parse the request body using the requireBody.safeParse() method to validate the data format
     const parseDataWithSuccess = requireBody.safeParse(req.body);
